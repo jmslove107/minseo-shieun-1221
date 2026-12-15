@@ -893,7 +893,8 @@
 
     <div class="reply-card">
       <p class="reply-label">Reply message</p>
-      <textarea id="replyText" readonly rows="3" aria-label="Reply message">Minseo &amp; Shieun, congratulations! I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebrating with you from afar 🤍</textarea>
+      <textarea id="replyText" readonly rows="3" aria-label="Reply message">Minseo &amp; Shieun, congratulations!
+I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebrating with you from afar 🤍</textarea>
       <p class="reply-hint">Press and hold to copy, then send it as a text.</p>
     </div>
     <div class="btn-row two">
@@ -1066,7 +1067,12 @@
     replyField.style.height = (replyField.scrollHeight + 2) + "px";
   }
   fitReply();
+  window.addEventListener("load", fitReply);
   window.addEventListener("resize", fitReply);
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(fitReply);
+  }
+  setTimeout(fitReply, 600);
 })();
 </script>
 </body>

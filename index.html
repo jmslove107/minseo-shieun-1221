@@ -896,7 +896,7 @@
 
     <div class="reply-card">
       <p class="reply-label">답장 문구</p>
-      <textarea id="replyText" readonly rows="3" aria-label="답장 문구">Minseo &amp; Shieun, 결혼 진심으로 축하해요! 12/21 예식 &amp; 저녁 식사 참석합니다 / 마음으로 함께 축하할게요 🤍</textarea>
+      <textarea id="replyText" readonly rows="2" aria-label="답장 문구">Minseo &amp; Shieun, 결혼 진심으로 축하해요! 12/21 예식 &amp; 저녁 식사 참석합니다 / 마음으로 함께 축하할게요 🤍</textarea>
       <p class="reply-hint">길게 눌러 복사한 뒤 문자로 보내주세요.</p>
     </div>
     <div class="btn-row two">
@@ -1069,7 +1069,12 @@
     replyField.style.height = (replyField.scrollHeight + 2) + "px";
   }
   fitReply();
+  window.addEventListener("load", fitReply);
   window.addEventListener("resize", fitReply);
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(fitReply);
+  }
+  setTimeout(fitReply, 600);
 })();
 
 /* ───────── 드래그·스크롤 잠금 방지용: 지도 높이 보정 없음 ───────── */
