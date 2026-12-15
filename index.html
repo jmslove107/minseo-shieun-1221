@@ -8,6 +8,9 @@
 <title>Minseo &amp; Shieun · 12월 21일 결혼 초대장</title>
 <meta name="description" content="2026년 12월 21일(월) 오후 2:00~3:00 · 산타바바라 코트하우스 · 예식 후 저녁 식사 대접">
 <link rel="canonical" href="https://jmslove107.github.io/minseo-shieun-1221/">
+<link rel="alternate" hreflang="ko" href="https://jmslove107.github.io/minseo-shieun-1221/">
+<link rel="alternate" hreflang="en" href="https://jmslove107.github.io/minseo-shieun-1221/en.html">
+<link rel="alternate" hreflang="x-default" href="https://jmslove107.github.io/minseo-shieun-1221/">
 
 <!-- link preview (KakaoTalk · iMessage · SMS) -->
 <meta property="og:type" content="website">
@@ -617,117 +620,31 @@
   }
   .addr-hint b{font-weight:600;color:var(--ink);}
 
-  /* ── rsvp ── */
-  .check{
-    display:flex;
-    gap:12px;
-    align-items:flex-start;
-    padding:14px;
-    border:1px solid var(--line);
-    background:transparent;
-    cursor:pointer;
-    margin:0 0 8px;
-    transition:background-color .18s ease, border-color .18s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .check input{
-    position:absolute;
-    opacity:0;
-    width:1px;
-    height:1px;
-    pointer-events:none;
-  }
-  .check .box{
-    flex:0 0 auto;
-    width:19px;
-    height:19px;
-    border:1px solid var(--gold);
+  /* ── language switch ── */
+  .lang{
     display:flex;
     align-items:center;
     justify-content:center;
-    margin-top:1px;
-    border-radius:1px;
-    transition:background-color .18s ease, border-color .18s ease;
-  }
-  .check .box svg{
-    width:11px;
-    height:11px;
-    stroke:var(--on-sage);
-    fill:none;
-    stroke-width:2;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    opacity:0;
-    transform:scale(.7);
-    transition:opacity .16s ease, transform .16s ease;
-  }
-  .check .txt{min-width:0;}
-  .check .txt strong{
-    display:block;
-    font-family:"Hahmlet",serif;
-    font-size:14px;
-    font-weight:600;
-    letter-spacing:.01em;
-    margin-bottom:2px;
-  }
-  .check .txt em{
-    display:block;
-    font-style:normal;
-    font-size:11.5px;
-    color:var(--soft);
-    letter-spacing:.01em;
-    line-height:1.55;
-  }
-  .check:has(input:checked){background:color-mix(in srgb, var(--sage) 9%, transparent);border-color:var(--sage);}
-  .check input:checked + .box{background:var(--sage);border-color:var(--sage);}
-  .check input:checked + .box svg{opacity:1;transform:scale(1);}
-  .check input:focus-visible + .box{outline:2px solid var(--gold);outline-offset:2px;}
-
-  .memo-label{
-    display:block;
+    gap:9px;
+    font-family:"Bodoni Moda",serif;
     font-size:10px;
-    font-weight:600;
-    letter-spacing:.16em;
-    color:var(--gold-strong);
+    letter-spacing:.26em;
     text-transform:uppercase;
-    margin:16px 0 7px;
+    margin:0 0 20px;
   }
-  textarea#memo{
-    width:100%;
-    min-height:92px;
-    resize:vertical;
-    padding:12px 13px;
-    font-family:"Hahmlet",serif;
-    font-size:13.5px;
-    line-height:1.7;
-    color:var(--ink);
-    background:color-mix(in srgb, var(--paper2) 60%, transparent);
-    border:1px solid var(--line);
-    border-radius:2px;
-    outline:none;
-  }
-  textarea#memo:focus{border-color:var(--rule);}
-  textarea#memo::placeholder{color:var(--soft);opacity:.8;}
-
-  .saved{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:10.5px;
+  .lang a{
     color:var(--soft);
-    letter-spacing:.02em;
-    margin:9px 0 0;
-    min-height:14px;
+    text-decoration:none;
+    padding:2px 0 3px;
+    border-bottom:1px solid transparent;
+    transition:color .18s ease, border-color .18s ease;
   }
-  .saved .dot{
-    width:5px;
-    height:5px;
-    border-radius:50%;
-    background:var(--sage);
-    opacity:0;
-    transition:opacity .3s ease;
+  .lang a[aria-current="page"]{
+    color:var(--gold-strong);
+    border-bottom-color:var(--rule);
   }
-  .saved.on .dot{opacity:1;}
+  .lang a:active{color:var(--gold-strong);}
+  .lang .sep{color:var(--rule);}
 
   @media (max-width:380px){
     .sheet{padding-left:18px;padding-right:18px;}
@@ -784,6 +701,11 @@
 
   <!-- 1. HERO & D-DAY -->
   <section class="hero">
+    <nav class="lang" aria-label="언어 선택 / Language">
+      <a href="index.html" aria-current="page" hreflang="ko" lang="ko">KR</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="en.html" hreflang="en" lang="en">EN</a>
+    </nav>
     <p class="eyebrow">Elopement Announcement &amp; Invitation</p>
     <h1 class="names">Minseo <span class="amp">&amp;</span> Shieun</h1>
     <p class="names-ko">민서 · 시은</p>
@@ -987,32 +909,7 @@
         문자 앱
       </a>
     </div>
-    <p class="btn-note" style="margin-bottom:18px">문자: <b style="font-weight:600">+1 805-896-9762</b> · 아이폰 브라우저에서 &lsquo;문자 앱&rsquo;을 누르면 메시지로 이어집니다.</p>
-
-    <hr class="rule" style="margin-bottom:20px">
-
-    <p class="h2-en" style="margin-bottom:12px">My Reply</p>
-    <label class="check">
-      <input type="checkbox" id="rsvpHall" data-key="elopement.rsvp.hall">
-      <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-      <span class="txt">
-        <strong>예식 참석</strong>
-        <em>12월 21일 (월) 오후 2:00 · Santa Barbara County Courthouse</em>
-      </span>
-    </label>
-    <label class="check">
-      <input type="checkbox" id="rsvpDinner" data-key="elopement.rsvp.dinner">
-      <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-      <span class="txt">
-        <strong>저녁 식사 참석</strong>
-        <em>예식 후 저녁 자리도 함께합니다</em>
-      </span>
-    </label>
-
-    <label class="memo-label" for="memo">메모</label>
-    <textarea id="memo" data-key="elopement.rsvp.memo" placeholder="축하 인사나 전하고 싶은 말을 적어두세요."></textarea>
-    <p class="saved" id="savedFlag"><span class="dot"></span><span id="savedText"></span></p>
-    <p class="btn-note" style="margin-top:10px">체크와 메모는 이 기기에만 저장돼요. 참석 여부는 위 <b style="font-weight:600">‘문자 앱’</b>으로 꼭 알려주세요.</p>
+    <p class="btn-note" style="margin-bottom:0">문자: <b style="font-weight:600">+1 805-896-9762</b> · 아이폰 브라우저에서 &lsquo;문자 앱&rsquo;을 누르면 메시지로 이어집니다.</p>
   </section>
 
   <svg class="sprig" viewBox="0 0 64 26" aria-hidden="true">
@@ -1173,62 +1070,6 @@
   }
   fitReply();
   window.addEventListener("resize", fitReply);
-
-  /* ───────── saved answers (localStorage, one key per item) ───────── */
-  var savedFlag = document.getElementById("savedFlag");
-  var savedText = document.getElementById("savedText");
-  var savedTimer = null;
-
-  function markSaved(){
-    if (savedText.textContent){
-      savedFlag.classList.add("on");
-      clearTimeout(savedTimer);
-      savedTimer = setTimeout(function(){ savedFlag.classList.remove("on"); }, 2200);
-    } else {
-      savedFlag.classList.remove("on");
-    }
-  }
-
-  var fields = document.querySelectorAll("[data-key]");
-  Array.prototype.forEach.call(fields, function(el){
-    var key = el.getAttribute("data-key");
-    var v = null;
-    try { v = localStorage.getItem(key); } catch(e){ v = null; }
-    if (v === null) return;                    /* never overwrite on load */
-    if (el.type === "checkbox") el.checked = (v === "true");
-    else el.value = v;
-  });
-
-  function summary(){
-    var hall = document.getElementById("rsvpHall").checked;
-    var din  = document.getElementById("rsvpDinner").checked;
-    if (hall && din) return "예식 · 저녁 식사 참석으로 저장했어요";
-    if (hall)        return "예식 참석으로 저장했어요";
-    if (din)         return "저녁 식사 참석으로 저장했어요";
-    return "";
-  }
-
-  Array.prototype.forEach.call(fields, function(el){
-    var key = el.getAttribute("data-key");
-    var handler = function(){
-      var val = (el.type === "checkbox") ? (el.checked ? "true" : "false") : el.value;
-      try { localStorage.setItem(key, val); } catch(e){}
-      if (el.type === "checkbox"){
-        savedText.textContent = summary();
-        markSaved();
-      } else {
-        savedText.textContent = (el.value.trim() ? "메모를 저장했어요" : "");
-        markSaved();
-      }
-    };
-    if (el.type === "checkbox") el.addEventListener("change", handler);
-    else {
-      el.addEventListener("input", handler);
-      el.addEventListener("change", handler);
-    }
-  });
-
-  savedText.textContent = summary();
 })();
 
 /* ───────── 드래그·스크롤 잠금 방지용: 지도 높이 보정 없음 ───────── */
