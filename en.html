@@ -109,6 +109,127 @@
     }
   }
 
+  /* ── rsvp form ── */
+  .rsvp-intro{
+    font-family:"Hahmlet",serif;
+    font-size:13px;
+    line-height:1.9;
+    color:var(--soft);
+    margin:0 0 16px;
+    word-break:keep-all;
+  }
+  .rsvp-form{margin:0;}
+  .rsvp-row{margin:0 0 14px;}
+  .rsvp-label{
+    display:block;
+    font-size:9.5px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold-strong);
+    margin:0 0 7px;
+  }
+  .rsvp-note{
+    font-weight:500;
+    font-size:10px;
+    letter-spacing:.04em;
+    text-transform:none;
+    color:var(--soft);
+  }
+  .rsvp-input{
+    display:block;
+    width:100%;
+    font-family:"Hahmlet",serif;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--ink);
+    background:color-mix(in srgb, var(--paper2) 55%, transparent);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:11px 12px;
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+    transition:border-color .18s ease, background-color .18s ease;
+  }
+  .rsvp-input::placeholder{color:var(--soft);opacity:.72;}
+  .rsvp-input:focus{
+    border-color:var(--rule);
+    background:color-mix(in srgb, var(--paper2) 82%, transparent);
+  }
+  .rsvp-select{
+    background-image:linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(135deg, var(--soft) 50%, transparent 50%);
+    background-position:calc(100% - 18px) 53%, calc(100% - 13px) 53%;
+    background-size:5px 5px, 5px 5px;
+    background-repeat:no-repeat;
+    padding-right:34px;
+  }
+  .rsvp-options{
+    display:grid;
+    gap:6px;
+    margin:0 0 15px;
+  }
+  .rsvp-opt{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:transparent;
+    color:inherit;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:border-color .18s ease, background-color .18s ease;
+  }
+  .rsvp-opt-t{
+    font-family:"Hahmlet",serif;
+    font-size:13px;
+    line-height:1.5;
+    word-break:keep-all;
+  }
+  .rsvp-opt-s{
+    flex:0 0 auto;
+    font-family:"Bodoni Moda",serif;
+    font-size:8px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--soft);
+    text-align:right;
+  }
+  .rsvp-opt[aria-checked="true"]{
+    border-color:var(--sage);
+    background:color-mix(in srgb, var(--sage) 12%, transparent);
+  }
+  .rsvp-opt[aria-checked="true"] .rsvp-opt-t{font-weight:600;}
+  .rsvp-opt[aria-checked="true"] .rsvp-opt-s{color:var(--sage);}
+  .rsvp-done{
+    border:1px solid var(--rule);
+    background:color-mix(in srgb, var(--paper2) 62%, transparent);
+    padding:22px 18px 18px;
+    text-align:center;
+  }
+  .rsvp-done[hidden]{display:none;}
+  .rsvp-done-t{
+    font-family:"Hahmlet",serif;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.75;
+    margin:0 0 8px;
+    word-break:keep-all;
+  }
+  .rsvp-done-s{
+    font-size:11.5px;
+    line-height:1.75;
+    color:var(--soft);
+    margin:0 0 4px;
+    word-break:keep-all;
+  }
+
   /* ── celebration tree ── */
   .tree-sec{margin:34px 0 0;}
   .tree-intro{
@@ -178,8 +299,8 @@
   .orn-red .orn-b{--c:#B84A39;}
   .orn-gold .orn-b{--c:#D4AF37;}
   .orn-sage .orn-b{--c:#5D7052;}
-  .orn-pearl .orn-b{--c:#FAF7F2;}
-  .orn-ribbon .orn-b{--c:#C97A7E;}
+  .orn-pearl .orn-b{--c:#FFFFFF;}
+  .orn-ribbon .orn-b{--c:#D86C7A;}
   .orn-b::before{
     content:"";
     position:absolute;
@@ -455,7 +576,7 @@
     display:grid;
     place-items:center;
   }
-  .orn-modal-bauble.is-pearl{box-shadow:inset 0 0 0 1px rgba(44,44,42,.18), 0 5px 12px -4px rgba(30,28,24,.3);}
+  .orn-modal-bauble.is-pearl{box-shadow:inset 0 0 0 1.5px rgba(44,44,42,.32), 0 5px 12px -4px rgba(30,28,24,.35);}
   .orn-modal-name{
     font-family:"Hahmlet",serif;
     font-size:14px;
@@ -1264,25 +1385,60 @@
   <!-- 5. RSVP -->
   <section>
     <p class="h2-en">R.S.V.P.</p>
-    <h2 class="h2" style="margin-bottom:14px">Will You Join Us?</h2>
+    <h2 class="h2" style="margin-bottom:12px">Will You Join Us?</h2>
+    <p class="rsvp-intro">Please don't feel any pressure if you can't make it. Letting us know below helps us prepare the ceremony and dinner.</p>
 
-    <div class="reply-card">
-      <p class="reply-label">Reply message</p>
-      <textarea id="replyText" readonly rows="3" aria-label="Reply message">Minseo &amp; Shieun, congratulations!
-I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebrating with you from afar 🤍</textarea>
-      <p class="reply-hint">Press and hold to copy, then send it as a text.</p>
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <div class="rsvp-row">
+        <label class="rsvp-label" for="rsvpName">Name</label>
+        <input class="rsvp-input" id="rsvpName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Your name">
+      </div>
+
+      <p class="rsvp-label" id="rsvpAttendLabel">Attendance</p>
+      <div class="rsvp-options" id="rsvpOptions" role="radiogroup" aria-labelledby="rsvpAttendLabel">
+        <button class="rsvp-opt" type="button" role="radio" aria-checked="false" data-v="예식 + 저녁 식사 모두 참석 (Ceremony &amp; Dinner)" data-s="Ceremony &amp; Dinner">
+          <span class="rsvp-opt-t">Ceremony &amp; Dinner</span>
+          <span class="rsvp-opt-s">Both</span>
+        </button>
+        <button class="rsvp-opt" type="button" role="radio" aria-checked="false" data-v="예식만 참석 (Ceremony Only)" data-s="Ceremony Only">
+          <span class="rsvp-opt-t">Ceremony only</span>
+          <span class="rsvp-opt-s">No dinner</span>
+        </button>
+        <button class="rsvp-opt" type="button" role="radio" aria-checked="false" data-v="저녁 식사만 참석 (Dinner Only)" data-s="Dinner Only">
+          <span class="rsvp-opt-t">Dinner only</span>
+          <span class="rsvp-opt-s">No ceremony</span>
+        </button>
+        <button class="rsvp-opt" type="button" role="radio" aria-checked="false" data-v="마음으로 축하 (Unable to attend, sending love)" data-s="Sending love">
+          <span class="rsvp-opt-t">Can't make it</span>
+          <span class="rsvp-opt-s">Sending love</span>
+        </button>
+      </div>
+
+      <div class="rsvp-row">
+        <label class="rsvp-label" for="rsvpParty">Party size <span class="rsvp-note">(including you · optional)</span></label>
+        <select class="rsvp-input rsvp-select" id="rsvpParty" name="party">
+          <option value="">Prefer not to say</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <div class="rsvp-row">
+        <label class="rsvp-label" for="rsvpNote">Contact or a note <span class="rsvp-note">(optional)</span></label>
+        <input class="rsvp-input" id="rsvpNote" name="note" type="text" maxlength="120" placeholder="A phone number, or anything you'd like to say">
+      </div>
+
+      <button class="btn btn-primary" id="rsvpSubmit" type="submit">Send RSVP</button>
+    </form>
+
+    <div class="rsvp-done" id="rsvpDone" hidden>
+      <p class="rsvp-done-t">Your RSVP has been sent to Minseo &amp; Shieun! 🤍</p>
+      <p class="rsvp-done-s" id="rsvpDoneSummary"></p>
+      <p class="rsvp-done-s">If you need to change anything, just let Minseo &amp; Shieun know.</p>
     </div>
-    <div class="btn-row two">
-      <button class="btn btn-primary" id="copyReply" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg>
-        Copy Message
-      </button>
-      <a class="btn btn-ghost" href="sms:+18058969762">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4.5 2 1.2-4.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
-        Text Us
-      </a>
-    </div>
-    <p class="btn-note" style="margin-bottom:0">Text: <b style="font-weight:600">+1 805-896-9762</b> · On iPhone, &lsquo;Text Us&rsquo; opens Messages.</p>
   </section>
 
   <!-- CELEBRATION TREE -->
@@ -1316,8 +1472,8 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
           <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="red"><i style="--c:#B84A39"></i><span>Red</span></button>
           <button class="sw" type="button" role="radio" aria-checked="true" tabindex="0" data-c="gold"><i style="--c:#D4AF37"></i><span>Gold</span></button>
           <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="sage"><i style="--c:#5D7052"></i><span>Sage</span></button>
-          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="pearl"><i style="--c:#FAF7F2"></i><span>Pearl</span></button>
-          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="ribbon"><i style="--c:#C97A7E"></i><span>Ribbon</span></button>
+          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="pearl"><i style="--c:#FFFFFF"></i><span>Pearl</span></button>
+          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="ribbon"><i style="--c:#D86C7A"></i><span>Ribbon</span></button>
         </div>
       </div>
       <div class="orn-row">
@@ -1486,22 +1642,86 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
     copyFromField(addrField, "Address selected · press and hold to copy");
   });
 
-  var replyField = document.getElementById("replyText");
-  document.getElementById("copyReply").addEventListener("click", function(){
-    copyFromField(replyField, "Message selected · press and hold to copy");
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScuEASZTvOG4-KhwsK68bQKYqiyG6AY4X2hSnv20cCHFHxgqw/formResponse";
+  var ENTRY = {
+    name:   "entry.404424103",
+    attend: "entry.1285938369",
+    party:  "entry.741486640",
+    note:   "entry.732396949"
+  };
+  var T = {
+  "needName": "Please add your name",
+  "needAttend": "Please choose an option",
+  "people": "party of {n}"
+};
+
+  var form     = document.getElementById("rsvpForm");
+  var nameEl   = document.getElementById("rsvpName");
+  var optsWrap = document.getElementById("rsvpOptions");
+  var partyEl  = document.getElementById("rsvpParty");
+  var noteEl   = document.getElementById("rsvpNote");
+  var doneEl   = document.getElementById("rsvpDone");
+  var sumEl    = document.getElementById("rsvpDoneSummary");
+  var toastEl  = document.getElementById("toast");
+  if (!form || !nameEl || !optsWrap || !doneEl) return;
+
+  var tTimer = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  var attend = "";
+  function pick(btn){
+    attend = btn.getAttribute("data-v") || "";
+    var all = optsWrap.querySelectorAll("[data-v]");
+    for (var i=0;i<all.length;i++){
+      all[i].setAttribute("aria-checked", all[i] === btn ? "true" : "false");
+    }
+  }
+  optsWrap.addEventListener("click", function(ev){
+    var el = ev.target;
+    while (el && el !== optsWrap && !(el.getAttribute && el.getAttribute("data-v"))) el = el.parentNode;
+    if (el && el !== optsWrap) pick(el);
   });
 
-  function fitReply(){
-    replyField.style.height = "auto";
-    replyField.style.height = (replyField.scrollHeight + 2) + "px";
-  }
-  fitReply();
-  window.addEventListener("load", fitReply);
-  window.addEventListener("resize", fitReply);
-  if (document.fonts && document.fonts.ready){
-    document.fonts.ready.then(fitReply);
-  }
-  setTimeout(fitReply, 600);
+  form.addEventListener("submit", function(ev){
+    if (ev && ev.preventDefault) ev.preventDefault();
+
+    var name = (nameEl.value || "").trim();
+    if (!name){ toast(T.needName); try{ nameEl.focus(); }catch(e){} return; }
+    if (!attend){ toast(T.needAttend); return; }
+
+    var party = partyEl ? (partyEl.value || "") : "";
+    var note  = noteEl ? (noteEl.value || "").trim() : "";
+
+    try{
+      var fd = new FormData();
+      fd.append(ENTRY.name, name);
+      fd.append(ENTRY.attend, attend);
+      if (party) fd.append(ENTRY.party, String(party));
+      if (note)  fd.append(ENTRY.note, note);
+      window.fetch(FORM_URL, { method:"POST", mode:"no-cors", body:fd, keepalive:true }).catch(function(){});
+    }catch(e){}
+
+    var chosen = optsWrap.querySelector('[aria-checked="true"]');
+    var shortName = chosen ? (chosen.getAttribute("data-s") || "") : "";
+    sumEl.textContent = name + " · " + shortName + (party ? " · " + T.people(party) : "");
+
+    form.hidden = true;
+    doneEl.hidden = false;
+    try{ doneEl.scrollIntoView({ behavior:"smooth", block:"center" }); }catch(e){}
+  });
 })();
 </script>
 
@@ -1532,16 +1752,16 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
     red:    { hex:"#B84A39", form:"🔴 Red",    label:T.cRed },
     gold:   { hex:"#D4AF37", form:"🟡 Gold",   label:T.cGold },
     sage:   { hex:"#5D7052", form:"🟢 Sage",   label:T.cSage },
-    pearl:  { hex:"#FAF7F2", form:"⚪ Pearl",  label:T.cPearl },
-    ribbon: { hex:"#C97A7E", form:"🎀 Ribbon", label:T.cRibbon }
+    pearl:  { hex:"#FFFFFF", form:"⚪ Pearl",  label:T.cPearl },
+    ribbon: { hex:"#D86C7A", form:"🎀 Ribbon", label:T.cRibbon }
   };
   var COLOR_KEYS = ["red","gold","sage","pearl","ribbon"];
 
   /* ornament slots, % of the illustration (branches only; the couple + Dubu sit at x 32-68%, y 71-96%) */
   var SLOTS = [
-    [44,21],[56,23],[39,26],[61,27],[47,30],[34,33],[65,34],[42,37],[57,38],
-    [28,41],[71,42],[35,45],[64,46],[25,49],[74,50],[31,53],[67,54],[21,57],[78,58],
-    [28,61],[70,62],[18,65],[82,65],[24,68],[76,68],[20,72],[79,72],[27,75],[73,75]
+    [28,41],[79,72],[27,75],[71,42],[44,21],[21,57],[61,27],[78,58],[42,37],[57,38],
+    [67,54],[31,53],[18,65],[47,30],[82,65],[34,33],[65,34],[70,62],[35,45],[64,46],
+    [74,50],[28,61],[39,26],[20,72],[25,49],[56,23],[73,75],[24,68],[76,68]
   ];
 
   var stage   = document.getElementById("treeStage");
@@ -1570,9 +1790,11 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
   /* ── data helpers ── */
   function pickColor(v){
     var s = String(v == null ? "" : v).toLowerCase();
-    for (var i=0;i<COLOR_KEYS.length;i++){
-      if (s.indexOf(COLOR_KEYS[i]) > -1) return COLOR_KEYS[i];
-    }
+    if (s.indexOf("pearl") > -1 || s.indexOf("⚪") > -1) return "pearl";
+    if (s.indexOf("ribbon") > -1 || s.indexOf("🎀") > -1) return "ribbon";
+    if (s.indexOf("sage") > -1 || s.indexOf("🟢") > -1) return "sage";
+    if (s.indexOf("red") > -1 || s.indexOf("🔴") > -1) return "red";
+    if (s.indexOf("gold") > -1 || s.indexOf("🟡") > -1) return "gold";
     return "gold";
   }
   function shortName(name){
