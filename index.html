@@ -1601,7 +1601,8 @@
     var message = String(raw.message || raw.m || raw.msg || raw.note || "").trim();
     if (!message) return null;
     var name = String(raw.name || raw.n || raw.who || "").trim();
-    var ts = Number(raw.ts || raw.time || raw.at || 0) || 0;
+    var tsRaw = raw.ts || raw.time || raw.at || raw.createdAt || 0;
+    var ts = (typeof tsRaw === "string") ? (Date.parse(tsRaw) || 0) : (Number(tsRaw) || 0);
     return {
       name: name.slice(0,60),
       message: message.slice(0,600),
