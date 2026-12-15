@@ -143,7 +143,7 @@
   }
   .orn-layer{position:absolute;inset:0;z-index:2;}
   .orn{
-    --orn:clamp(19px,6.2vw,28px);
+    --orn:clamp(22px,7.2vw,32px);
     position:absolute;
     width:var(--orn);
     height:var(--orn);
@@ -183,6 +183,7 @@
     height:calc(var(--orn) * .40);
     transform:translateX(-50%);
     background:linear-gradient(to top, rgba(169,137,92,.9), rgba(169,137,92,0));
+    z-index:0;
   }
   .orn-b::after{
     content:"";
@@ -194,7 +195,25 @@
     border-radius:50%;
     background:rgba(255,255,255,.5);
     filter:blur(.7px);
+    z-index:1;
   }
+  .orn-initial{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    font-family:"Pretendard",-apple-system,system-ui,sans-serif;
+    font-size:.44em;
+    font-weight:700;
+    letter-spacing:0;
+    line-height:1;
+    z-index:2;
+    text-shadow:0 1px 1px rgba(0,0,0,.16);
+  }
+  .orn-initial.two{font-size:.33em;letter-spacing:-.01em;}
+  .orn-red .orn-initial,.orn-sage .orn-initial,.orn-ribbon .orn-initial{color:#FFFFFF;}
+  .orn-gold .orn-initial{color:#4A3A12;text-shadow:none;}
+  .orn-pearl .orn-initial{color:#4A4436;text-shadow:none;}
   .orn .bow{
     position:absolute;
     inset:0;
@@ -1267,7 +1286,7 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
     <p class="tree-intro">Even if you can't join us in person, please hang an ornament with a warm note on our tree for Minseo, Shieun, and Dubu.</p>
 
     <div class="tree-stage" id="treeStage">
-      <img src="tree-couple-dubu-v6.png" alt="Minseo, Shieun and their dog Dubu standing under the Christmas tree" width="864" height="1152">
+      <img src="tree-couple-dubu-v7.png" alt="Minseo, Shieun and their dog Dubu standing under the Christmas tree" width="864" height="1152">
       <div class="orn-layer" id="ornLayer"></div>
     </div>
 
@@ -1489,6 +1508,7 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
   var LS_KEY = "elopement_my_ornaments_v1";
   var T = {
   "anon": "A guest",
+  "anonShort": "✦",
   "viewHint": "'s ornament · tap to read",
   "count": "{n} ornament{s}",
   "needName": "Please add your name",
@@ -1549,6 +1569,24 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
     }
     return "gold";
   }
+  function shortName(name){
+    var s = String(name == null ? "" : name).replace(/\s+/g, " ").trim();
+    if (!s) return T.anonShort;
+    if (/[\uAC00-\uD7A3]/.test(s)){
+      var compact = s.replace(/\s+/g, "");
+      return compact.length >= 3 ? compact.slice(-2) : compact.slice(0, 2);
+    }
+    var parts = s.split(" ");
+    var words = [];
+    for (var i=0;i<parts.length;i++){ if (parts[i]) words.push(parts[i]); }
+    if (words.length >= 2){
+      return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+    }
+    var w = words[0] || "";
+    var two = w.slice(0, 2).toUpperCase();
+    return two || T.anonShort;
+  }
+
   function entryOf(raw){
     if (raw == null) return null;
     if (typeof raw === "string"){
@@ -1625,9 +1663,16 @@ I&rsquo;ll be there on Dec 21 for the ceremony and dinner / I&rsquo;ll be celebr
         b.style.top = y + "%";
         b.style.setProperty("--d", (-(idx * 0.47) % 5.6).toFixed(2) + "s");
         b.setAttribute("aria-label", (o.name || T.anon) + T.viewHint);
-        b.innerHTML = (o.color === "ribbon")
-          ? '<span class="orn-b"><span class="bow">🎀</span></span>'
-          : '<span class="orn-b"></span>';
+
+        var ball = document.createElement("span");
+        ball.className = "orn-b";
+        var ini = shortName(o.name);
+        var lab = document.createElement("span");
+        lab.className = "orn-initial" + (ini.length > 1 ? " two" : "");
+        lab.textContent = ini;
+        ball.appendChild(lab);
+        b.appendChild(ball);
+
         b.addEventListener("click", function(){ openModal(o); });
         layer.appendChild(b);
       })(i);
