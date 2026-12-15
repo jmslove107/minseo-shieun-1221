@@ -620,6 +620,356 @@
   }
   .addr-hint b{font-weight:600;color:var(--ink);}
 
+  /* ── celebration tree ── */
+  .tree-intro{
+    font-family:"Hahmlet",serif;
+    font-size:13px;
+    line-height:1.9;
+    color:var(--soft);
+    margin:0 0 16px;
+    word-break:keep-all;
+  }
+  .tree-stage{
+    position:relative;
+    background:#FAF7F2;
+    border:1px solid var(--rule);
+    box-shadow:0 16px 34px -26px rgba(44,44,42,.6);
+    line-height:0;
+  }
+  .tree-stage img{
+    display:block;
+    width:100%;
+    height:auto;
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .tree-stage::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    background:radial-gradient(120% 52% at 50% 105%, rgba(197,168,128,.16), rgba(197,168,128,0) 70%);
+  }
+  .orn-layer{position:absolute;inset:0;z-index:2;}
+  .orn{
+    --orn:clamp(19px,6.2vw,28px);
+    position:absolute;
+    width:var(--orn);
+    height:var(--orn);
+    margin:0;
+    padding:0;
+    border:0;
+    background:none;
+    transform:translate(-50%,-50%);
+    cursor:pointer;
+    font-size:var(--orn);
+    line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .orn:active .orn-b{filter:brightness(1.12);}
+  .orn:focus-visible{outline:2px solid var(--gold-strong);outline-offset:3px;border-radius:50%;}
+  .orn-b{
+    position:relative;
+    display:block;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:var(--c,#D4AF37);
+    box-shadow:
+      inset -2px -3px 6px rgba(0,0,0,.22),
+      inset 2px 2px 5px rgba(255,255,255,.45),
+      0 4px 9px -3px rgba(30,28,24,.45);
+    transform-origin:50% -240%;
+    animation:ornSway 5.6s ease-in-out infinite;
+    animation-delay:var(--d,0s);
+  }
+  .orn-b::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:98%;
+    width:1px;
+    height:calc(var(--orn) * .40);
+    transform:translateX(-50%);
+    background:linear-gradient(to top, rgba(169,137,92,.9), rgba(169,137,92,0));
+  }
+  .orn-b::after{
+    content:"";
+    position:absolute;
+    left:19%;
+    top:12%;
+    width:33%;
+    height:27%;
+    border-radius:50%;
+    background:rgba(255,255,255,.5);
+    filter:blur(.7px);
+  }
+  .orn .bow{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    font-size:.58em;
+    line-height:1;
+  }
+  .orn-pearl .orn-b{
+    box-shadow:
+      inset 0 0 0 1px rgba(44,44,42,.18),
+      inset -2px -3px 5px rgba(120,110,95,.14),
+      0 4px 9px -3px rgba(30,28,24,.32);
+  }
+  @media (prefers-color-scheme: dark){
+    .orn-pearl .orn-b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55), 0 4px 9px -3px rgba(0,0,0,.6);}
+  }
+  @keyframes ornSway{
+    0%{transform:rotate(-5deg);}
+    50%{transform:rotate(5deg);}
+    100%{transform:rotate(-5deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .orn-b{animation:none;}
+    .orn-modal-card{animation:none;}
+  }
+
+  .tree-foot{margin:15px 0 0;}
+  .tree-list-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    margin:0 0 9px;
+  }
+  .tree-list-head .t{
+    font-size:9.5px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold-strong);
+  }
+  .tree-list-head .n{
+    font-size:10px;
+    letter-spacing:.02em;
+    color:var(--soft);
+  }
+  .orn-empty{
+    font-family:"Hahmlet",serif;
+    font-size:12.5px;
+    line-height:1.7;
+    color:var(--soft);
+    text-align:center;
+    border:1px dashed var(--rule);
+    padding:20px 14px;
+    margin:0;
+    word-break:keep-all;
+  }
+  .orn-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:7px;
+  }
+  .orn-card{
+    display:grid;
+    grid-template-columns:14px 1fr;
+    gap:11px;
+    padding:11px 13px;
+    border:1px solid var(--line);
+    background:color-mix(in srgb, var(--paper2) 55%, transparent);
+    align-items:start;
+  }
+  .orn-card .dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--c,#D4AF37);
+    margin-top:3px;
+    box-shadow:inset -1px -2px 3px rgba(0,0,0,.18), inset 1px 1px 2px rgba(255,255,255,.5);
+  }
+  .orn-card .who{
+    font-family:"Hahmlet",serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.02em;
+    margin:0 0 3px;
+  }
+  .orn-card .what{
+    font-family:"Hahmlet",serif;
+    font-size:12.5px;
+    line-height:1.75;
+    margin:0;
+    white-space:pre-wrap;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+
+  .orn-form{
+    margin:20px 0 0;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+  }
+  .orn-row{margin:0 0 14px;}
+  .orn-label{
+    display:block;
+    font-size:9.5px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold-strong);
+    margin:0 0 7px;
+  }
+  .orn-input,.orn-area{
+    display:block;
+    width:100%;
+    font-family:"Hahmlet",serif;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--ink);
+    background:color-mix(in srgb, var(--paper2) 55%, transparent);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:11px 12px;
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+    transition:border-color .18s ease, background-color .18s ease;
+  }
+  .orn-input::placeholder,.orn-area::placeholder{color:var(--soft);opacity:.72;}
+  .orn-input:focus,.orn-area:focus{
+    border-color:var(--rule);
+    background:color-mix(in srgb, var(--paper2) 82%, transparent);
+  }
+  .orn-area{resize:vertical;min-height:80px;}
+  .orn-swatches{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:5px;
+  }
+  .sw{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    padding:9px 2px 7px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:transparent;
+    cursor:pointer;
+    font-family:"Bodoni Moda",serif;
+    font-size:8px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--soft);
+    -webkit-tap-highlight-color:transparent;
+    transition:border-color .18s ease, background-color .18s ease, color .18s ease;
+  }
+  .sw i{
+    display:block;
+    width:17px;
+    height:17px;
+    border-radius:50%;
+    background:var(--c,#D4AF37);
+    box-shadow:inset -1px -2px 3px rgba(0,0,0,.18), inset 1px 1px 2px rgba(255,255,255,.5);
+  }
+  .sw[aria-checked="true"]{
+    border-color:var(--gold);
+    color:var(--ink);
+    background:color-mix(in srgb, var(--paper2) 70%, transparent);
+  }
+  .sw[aria-checked="true"] i{
+    box-shadow:0 0 0 2px color-mix(in srgb, var(--gold) 45%, transparent), inset -1px -2px 3px rgba(0,0,0,.18);
+  }
+
+  .orn-modal{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .orn-modal[hidden]{display:none;}
+  .orn-modal-back{
+    position:absolute;
+    inset:0;
+    background:rgba(20,20,18,.46);
+    -webkit-backdrop-filter:blur(2px);
+    backdrop-filter:blur(2px);
+  }
+  .orn-modal-card{
+    position:relative;
+    width:100%;
+    max-width:320px;
+    text-align:center;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid var(--rule);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.6);
+    padding:26px 22px 22px;
+    animation:ornPop .18s ease-out;
+  }
+  @keyframes ornPop{
+    from{opacity:0;transform:translateY(8px) scale(.97);}
+    to{opacity:1;transform:none;}
+  }
+  .orn-modal-x{
+    position:absolute;
+    top:4px;
+    right:6px;
+    padding:8px;
+    border:0;
+    background:none;
+    color:var(--soft);
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .orn-modal-bauble{
+    position:relative;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--c,#D4AF37);
+    margin:2px auto 13px;
+    box-shadow:inset -3px -4px 8px rgba(0,0,0,.2), inset 2px 3px 6px rgba(255,255,255,.5), 0 5px 12px -4px rgba(30,28,24,.4);
+    font-size:22px;
+    line-height:1;
+    display:grid;
+    place-items:center;
+  }
+  .orn-modal-bauble.is-pearl{box-shadow:inset 0 0 0 1px rgba(44,44,42,.18), 0 5px 12px -4px rgba(30,28,24,.3);}
+  .orn-modal-name{
+    font-family:"Hahmlet",serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.02em;
+    margin:0 0 9px;
+    word-break:keep-all;
+  }
+  .orn-modal-msg{
+    font-family:"Hahmlet",serif;
+    font-size:13.5px;
+    line-height:1.9;
+    margin:0;
+    white-space:pre-wrap;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .orn-modal-label{
+    font-family:"Bodoni Moda",serif;
+    font-size:9px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold-strong);
+    margin:16px 0 0;
+    padding-top:12px;
+    border-top:1px solid var(--line);
+  }
+
   /* ── language switch ── */
   .lang{
     display:flex;
@@ -912,6 +1262,49 @@
     <p class="btn-note" style="margin-bottom:0">문자: <b style="font-weight:600">+1 805-896-9762</b> · 아이폰 브라우저에서 &lsquo;문자 앱&rsquo;을 누르면 메시지로 이어집니다.</p>
   </section>
 
+  <!-- 6. CELEBRATION TREE -->
+  <section class="tree-sec" aria-labelledby="treeTitle">
+    <p class="h2-en">Celebration Tree</p>
+    <h2 class="h2" id="treeTitle" style="margin-bottom:10px">🎄 우리의 축하 트리</h2>
+    <p class="tree-intro">예식에 참석하지 못하시더라도, 아래 트리 아래 서 있는 민서·시은·두부에게 따뜻한 축하 한마디를 오너먼트로 달아주세요.</p>
+
+    <div class="tree-stage" id="treeStage">
+      <img src="tree-couple-dubu-v6.png" alt="크리스마스 트리 아래에 서 있는 민서·시은과 반려견 두부" width="864" height="1152">
+      <div class="orn-layer" id="ornLayer"></div>
+    </div>
+
+    <div class="tree-foot">
+      <div class="tree-list-head">
+        <span class="t">축하 메시지</span>
+        <span class="n" id="ornCount"></span>
+      </div>
+      <p class="orn-empty" id="ornEmpty">첫 번째 오너먼트를 달아주세요 ✨</p>
+      <ul class="orn-list" id="ornList" hidden></ul>
+    </div>
+
+    <form class="orn-form" id="ornForm" novalidate>
+      <div class="orn-row">
+        <label class="orn-label" for="ornName">이름</label>
+        <input class="orn-input" id="ornName" name="name" type="text" maxlength="40" autocomplete="name" placeholder="성함을 적어주세요">
+      </div>
+      <div class="orn-row">
+        <p class="orn-label" id="ornColorLabel">오너먼트 색</p>
+        <div class="orn-swatches" id="ornSwatches" role="radiogroup" aria-labelledby="ornColorLabel">
+          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="red"><i style="--c:#B84A39"></i><span>Red</span></button>
+          <button class="sw" type="button" role="radio" aria-checked="true" tabindex="0" data-c="gold"><i style="--c:#D4AF37"></i><span>Gold</span></button>
+          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="sage"><i style="--c:#5D7052"></i><span>Sage</span></button>
+          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="pearl"><i style="--c:#FAF7F2"></i><span>Pearl</span></button>
+          <button class="sw" type="button" role="radio" aria-checked="false" tabindex="-1" data-c="ribbon"><i style="--c:#C97A7E"></i><span>Ribbon</span></button>
+        </div>
+      </div>
+      <div class="orn-row">
+        <label class="orn-label" for="ornMsg">축하 메시지</label>
+        <textarea class="orn-area" id="ornMsg" name="message" rows="3" maxlength="300" placeholder="따뜻한 축하 한마디를 남겨주세요"></textarea>
+      </div>
+      <button class="btn btn-primary" id="ornSubmit" type="submit">🎄 오너먼트 달기</button>
+    </form>
+  </section>
+
   <svg class="sprig" viewBox="0 0 64 26" aria-hidden="true">
     <path d="M5 22C19 18 37 12 59 6" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
     <g fill="currentColor" opacity=".62">
@@ -933,6 +1326,17 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="orn-modal" id="ornModal" hidden>
+  <div class="orn-modal-back" data-close="1"></div>
+  <div class="orn-modal-card" role="dialog" aria-modal="true" aria-labelledby="ornModalName">
+    <button class="orn-modal-x" type="button" data-close="1" aria-label="닫기">&times;</button>
+    <div class="orn-modal-bauble" id="ornModalBauble"></div>
+    <p class="orn-modal-name" id="ornModalName"></p>
+    <p class="orn-modal-msg" id="ornModalMsg"></p>
+    <p class="orn-modal-label" id="ornModalLabel"></p>
+  </div>
+</div>
+
 
 <script>
 (function(){
@@ -1078,6 +1482,307 @@
 })();
 
 /* ───────── 드래그·스크롤 잠금 방지용: 지도 높이 보정 없음 ───────── */
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdZMSjLvzxoNsxf9WVj1PPL1k43X_39p1QguvOgBqbbnOCs0w/formResponse";
+  var ENTRY = { name:"entry.1854653361", message:"entry.362476026", color:"entry.1355612405" };
+  var LS_KEY = "elopement_my_ornaments_v1";
+  var T = {
+  "anon": "익명",
+  "viewHint": " 님의 오너먼트 보기",
+  "count": "{n}개의 오너먼트",
+  "needName": "이름을 적어주세요",
+  "needMsg": "축하 메시지를 남겨주세요",
+  "thanks": "오너먼트를 달았어요 · 고마워요 🤍",
+  "ornSuffix": " 오너먼트",
+  "cRed": "Red",
+  "cGold": "Gold",
+  "cSage": "Sage",
+  "cPearl": "Pearl",
+  "cRibbon": "Ribbon"
+};
+
+  var COLORS = {
+    red:    { hex:"#B84A39", form:"🔴 Red",    label:T.cRed },
+    gold:   { hex:"#D4AF37", form:"🟡 Gold",   label:T.cGold },
+    sage:   { hex:"#5D7052", form:"🟢 Sage",   label:T.cSage },
+    pearl:  { hex:"#FAF7F2", form:"⚪ Pearl",  label:T.cPearl },
+    ribbon: { hex:"#C97A7E", form:"🎀 Ribbon", label:T.cRibbon }
+  };
+  var COLOR_KEYS = ["red","gold","sage","pearl","ribbon"];
+
+  /* ornament slots, % of the illustration (branches only; the couple + Dubu sit at x 32-68%, y 71-96%) */
+  var SLOTS = [
+    [50,19],[44,21],[56,23],[39,26],[61,27],[47,30],[34,33],[65,34],[42,37],[57,38],
+    [28,41],[71,42],[35,45],[64,46],[25,49],[74,50],[31,53],[67,54],[21,57],[78,58],
+    [28,61],[70,62],[18,65],[82,65],[24,68],[76,68],[20,72],[79,72],[27,75],[73,75]
+  ];
+
+  var stage   = document.getElementById("treeStage");
+  var layer   = document.getElementById("ornLayer");
+  var listEl  = document.getElementById("ornList");
+  var emptyEl = document.getElementById("ornEmpty");
+  var countEl = document.getElementById("ornCount");
+  var form    = document.getElementById("ornForm");
+  var nameEl  = document.getElementById("ornName");
+  var msgEl   = document.getElementById("ornMsg");
+  var swWrap  = document.getElementById("ornSwatches");
+  var modal   = document.getElementById("ornModal");
+  var toastEl = document.getElementById("toast");
+  if (!stage || !layer || !form || !modal) return;
+
+  /* ── toast ── */
+  var tTimer = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ── data helpers ── */
+  function pickColor(v){
+    var s = String(v == null ? "" : v).toLowerCase();
+    for (var i=0;i<COLOR_KEYS.length;i++){
+      if (s.indexOf(COLOR_KEYS[i]) > -1) return COLOR_KEYS[i];
+    }
+    return "gold";
+  }
+  function entryOf(raw){
+    if (raw == null) return null;
+    if (typeof raw === "string"){
+      var m = raw.trim();
+      return m ? { name:"", message:m.slice(0,600), color:"gold", ts:0 } : null;
+    }
+    if (typeof raw !== "object") return null;
+    var message = String(raw.message || raw.m || raw.msg || raw.note || "").trim();
+    if (!message) return null;
+    var name = String(raw.name || raw.n || raw.who || "").trim();
+    var ts = Number(raw.ts || raw.time || raw.at || 0) || 0;
+    return {
+      name: name.slice(0,60),
+      message: message.slice(0,600),
+      color: pickColor(raw.color || raw.c || raw.ornament),
+      ts: ts
+    };
+  }
+  function readLocal(){
+    try{
+      var raw = window.localStorage.getItem(LS_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(arr) === "[object Array]" ? arr : [];
+    }catch(e){ return []; }
+  }
+  function writeLocal(arr){
+    try{ window.localStorage.setItem(LS_KEY, JSON.stringify(arr.slice(-80))); }catch(e){}
+  }
+
+  var serverList = [];
+  var localList  = [];
+
+  function merged(){
+    var seen = {}, out = [];
+    function add(raw){
+      var e = entryOf(raw);
+      if (!e) return;
+      var k = e.name.toLowerCase() + "|" + e.message;
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(e);
+    }
+    var i;
+    for (i=0;i<serverList.length;i++) add(serverList[i]);
+    for (i=0;i<localList.length;i++) add(localList[i]);
+    out.sort(function(a,b){ return (a.ts || 0) - (b.ts || 0); });
+    return out;
+  }
+
+  /* ── render: ornaments on the tree ── */
+  function renderTree(items){
+    layer.innerHTML = "";
+    var max = Math.min(items.length, SLOTS.length * 2);
+    for (var i=0;i<max;i++){
+      (function(idx){
+        var o    = items[idx];
+        var slot = SLOTS[idx % SLOTS.length];
+        var ring = Math.floor(idx / SLOTS.length);
+        var dx = 0, dy = 0;
+        if (ring){
+          var step = Math.ceil(ring / 2);
+          dx = (ring % 2 ? 1 : -1) * (2.2 * step);
+          dy = 1.1 * step;
+        }
+        var x = slot[0] + dx, y = slot[1] + dy;
+        if (y > 68 && x > 30 && x < 70) x = x < 50 ? x - 11 : x + 11;   /* keep the couple + Dubu clear */
+        x = Math.min(92, Math.max(8, x));
+        y = Math.min(93, Math.max(9, y));
+
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "orn orn-" + o.color;
+        b.style.left = x + "%";
+        b.style.top = y + "%";
+        b.style.setProperty("--d", (-(idx * 0.47) % 5.6).toFixed(2) + "s");
+        b.setAttribute("aria-label", (o.name || T.anon) + T.viewHint);
+        b.innerHTML = (o.color === "ribbon")
+          ? '<span class="orn-b"><span class="bow">🎀</span></span>'
+          : '<span class="orn-b"></span>';
+        b.addEventListener("click", function(){ openModal(o); });
+        layer.appendChild(b);
+      })(i);
+    }
+  }
+
+  /* ── render: message cards ── */
+  function renderList(items){
+    listEl.innerHTML = "";
+    if (!items.length){
+      listEl.hidden = true;
+      emptyEl.hidden = false;
+      countEl.textContent = "";
+      return;
+    }
+    emptyEl.hidden = true;
+    listEl.hidden = false;
+    countEl.textContent = T.count.replace("{n}", items.length).replace("{s}", items.length === 1 ? "" : "s");
+
+    var shown = items.slice().reverse().slice(0, 60);
+    for (var i=0;i<shown.length;i++){
+      var o = shown[i];
+      var li = document.createElement("li");
+      li.className = "orn-card";
+
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.setProperty("--c", (COLORS[o.color] || COLORS.gold).hex);
+      dot.setAttribute("aria-hidden", "true");
+
+      var body = document.createElement("div");
+      var who = document.createElement("p");
+      who.className = "who";
+      who.textContent = o.name || T.anon;
+      var what = document.createElement("p");
+      what.className = "what";
+      what.textContent = o.message;
+      body.appendChild(who);
+      body.appendChild(what);
+
+      li.appendChild(dot);
+      li.appendChild(body);
+      listEl.appendChild(li);
+    }
+  }
+
+  function renderAll(){
+    var items = merged();
+    renderTree(items);
+    renderList(items);
+  }
+
+  /* ── ornament detail card ── */
+  var lastFocus = null;
+  function openModal(o){
+    var c = COLORS[o.color] || COLORS.gold;
+    var bauble = document.getElementById("ornModalBauble");
+    bauble.style.setProperty("--c", c.hex);
+    bauble.className = "orn-modal-bauble" + (o.color === "pearl" ? " is-pearl" : "");
+    bauble.innerHTML = (o.color === "ribbon") ? '<span class="bow">🎀</span>' : "";
+    document.getElementById("ornModalName").textContent = o.name || T.anon;
+    document.getElementById("ornModalMsg").textContent = o.message;
+    document.getElementById("ornModalLabel").textContent = c.label + T.ornSuffix;
+
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    var x = modal.querySelector(".orn-modal-x");
+    if (x){ try{ x.focus({preventScroll:true}); }catch(e){} }
+  }
+  function closeModal(){
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.style.overflow = "";
+    if (lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  modal.addEventListener("click", function(ev){
+    var el = ev.target;
+    if (el && el.getAttribute && el.getAttribute("data-close")) closeModal();
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" || ev.keyCode === 27) closeModal();
+  });
+
+  /* ── ornament colour picker ── */
+  var color = "gold";
+  function setColor(k){
+    color = COLORS[k] ? k : "gold";
+    var btns = swWrap.querySelectorAll("[data-c]");
+    for (var i=0;i<btns.length;i++){
+      var on = btns[i].getAttribute("data-c") === color;
+      btns[i].setAttribute("aria-checked", on ? "true" : "false");
+      btns[i].tabIndex = on ? 0 : -1;
+    }
+  }
+  swWrap.addEventListener("click", function(ev){
+    var el = ev.target;
+    while (el && el !== swWrap && !(el.getAttribute && el.getAttribute("data-c"))) el = el.parentNode;
+    if (el && el !== swWrap) setColor(el.getAttribute("data-c"));
+  });
+  setColor("gold");
+
+  /* ── submit ── */
+  form.addEventListener("submit", function(ev){
+    if (ev && ev.preventDefault) ev.preventDefault();
+
+    var name    = (nameEl.value || "").trim();
+    var message = (msgEl.value || "").trim();
+    if (!name){ toast(T.needName); try{ nameEl.focus(); }catch(e){} return; }
+    if (!message){ toast(T.needMsg); try{ msgEl.focus(); }catch(e){} return; }
+
+    var entry = { name:name.slice(0,60), message:message.slice(0,600), color:color, ts:Date.now() };
+
+    localList = readLocal();
+    localList.push(entry);
+    writeLocal(localList);
+    renderAll();
+    toast(T.thanks);
+
+    try{
+      var fd = new FormData();
+      fd.append(ENTRY.name, entry.name);
+      fd.append(ENTRY.message, entry.message);
+      fd.append(ENTRY.color, COLORS[entry.color].form);
+      window.fetch(FORM_URL, { method:"POST", mode:"no-cors", body:fd, keepalive:true }).catch(function(){});
+    }catch(e){}
+
+    msgEl.value = "";
+    setColor("gold");
+    try{ stage.scrollIntoView({ behavior:"smooth", block:"center" }); }catch(e){}
+  });
+
+  /* ── boot ── */
+  localList = readLocal();
+  renderAll();
+
+  try{
+    window.fetch("./ornaments.json?t=" + Date.now(), { cache:"no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data) return;
+        var arr = data;
+        if (Object.prototype.toString.call(arr) !== "[object Array]"){
+          arr = data.ornaments || data.items || [];
+        }
+        serverList = Object.prototype.toString.call(arr) === "[object Array]" ? arr : [];
+        renderAll();
+      })
+      .catch(function(){});
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
