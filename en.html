@@ -1719,7 +1719,7 @@
 
     var chosen = optsWrap.querySelector('[aria-checked="true"]');
     var shortName = chosen ? (chosen.getAttribute("data-s") || "") : "";
-    sumEl.textContent = name + " · " + shortName + (party ? " · " + T.people(party) : "");
+    sumEl.textContent = name + " · " + shortName + (party ? " · " + T.people.replace("{n}", party) : "");
 
     form.hidden = true;
     doneEl.hidden = false;
